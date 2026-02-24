@@ -1,0 +1,237 @@
+/* Date:21Feb2026 */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root{
+     --primary-color: #9a4b7b;
+     --primary-color-dark: #782a59;
+     --text-color: #333333;
+     --max-width: 1200px;
+}
+
+*{
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     font-family: 'Montserrat', sans-serif;
+     text-decoration: none;
+}
+
+
+img{
+     width: 100%;
+     display: flex;
+}
+
+a{
+     transition: 0.3s;
+}
+
+ul{
+     list-style: none;
+}
+
+nav{
+     position: fixed;
+     isolation: isolate;
+     width: 100%;
+     z-index: 9;
+}
+
+.nav-header{
+     padding: 1rem;
+     width: 100%;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     background-color: var(--primary-color);
+}
+
+.nav-logo a img{
+     max-width: 100px;
+}
+
+.nav-logo .logo-dark{
+     display: none;
+}
+
+.nav-menu-btn{
+     font-size: 1.5rem;
+     color: #fff;
+     cursor: pointer;
+}
+
+
+
+.nav-links{
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     width: 100%;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     gap: 2rem;
+     padding: 2rem;
+     background-color: var(--primary-color);
+     transition: 0.5s;
+     z-index: -1;
+}
+
+.nav-links.open{
+     transform: translateY(100%);
+}
+
+.nav-links a{
+     font-weight: 500;
+     color: #fff;
+     white-space: nowrap;
+}
+
+section{
+     max-width: var(--max-width);
+     margin: auto;
+     padding: 2rem 1rem;
+     display: grid;
+     gap: 4rem 1rem;
+}
+
+.image{
+     overflow: hidden;
+}
+
+.image img{
+     max-width: 500px;
+     margin-inline: auto;
+}
+
+.content h2{
+     font-size: 2rem;
+     font-weight: 700;
+     color: var(--primary-color);
+     text-align: center;
+}
+
+.content h1{
+     margin-bottom: 1rem;
+     font-size: 4rem;
+     font-weight: 800;
+     line-height: 4.5rem;
+     color: var(--text-color);
+     text-align: center;
+}
+
+.content p{
+     margin-bottom: 2rem;
+     font-weight: 500;
+     line-height: 1.75rem;
+     color: var(--text-color);
+     text-align: center;
+}
+
+.btn{
+     margin-bottom: 5rem;
+     text-align: center;
+}
+
+.btn button{
+     padding: 1rem 1.5rem;
+     outline: none;
+     border: none;
+     font-size: 1rem;
+     font-weight: 600;
+     color: #fff;
+     background-color: var(--primary-color);
+     border-radius: 5rem;
+     transition: 0.3s;
+     cursor: pointer;
+}
+
+.btn button:hover{
+     background-color: var(--primary-color-dark);
+}
+
+.socials{
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     gap: 1rem;
+}
+
+.socials a{
+     padding: 8px 10px;
+     font-size: 1.5rem;
+     color: #fff;
+     background-color: var(--primary-color);
+     border-radius: 100%;
+}
+
+.socials a:hover{
+     background-color: var(--primary-color-dark);
+}
+
+@media (width > 768px) {
+     nav{
+          position: static;
+          padding: 2rem 1rem 1rem;
+          max-width: var(--max-width);
+          margin-inline: auto;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+     }
+
+     .nav-header{
+          padding: 0;
+          background-color: transparent;
+     }
+
+     .nav-logo a img{
+          max-width: 125px;
+     }
+
+     .nav-logo .logo-dark{
+          display: flex;
+     }
+
+     .nav-logo .logo-white{
+          display: none;
+     }
+
+     .nav-links{
+          position: static;
+          width: fit-content;
+          padding: 0;
+          flex-direction: row;
+          background-color: transparent;
+          transform: none !important;
+     }
+
+     .nav-links a{
+          font-weight: 600;
+          color: var(--text-color);
+     }
+
+     .nav-links a:hover{
+          color: var(--primary-color-dark);
+     }
+
+     section{
+          grid-template-columns: repeat(2, 1fr);
+          align-items: center;
+     }
+
+.content{
+     grid-area: 1/1/2/2;
+}
+
+.content :is(h2,h1,p,.btn){
+     text-align: left;
+}
+
+.socials{
+     justify-content: flex-start;
+}
+ 
+}
